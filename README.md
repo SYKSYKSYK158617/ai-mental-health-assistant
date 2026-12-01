@@ -23,6 +23,7 @@ An AI-powered mental health support backend for university students, built with 
 - [Design Notes](#design-notes)
 - [Known Limitations](#known-limitations)
 - [Security](#security)
+- [Origin & Acknowledgements](#origin--acknowledgements)
 - [License](#license)
 
 ---
@@ -33,6 +34,8 @@ The system serves two roles:
 
 - **Users** can open a counseling session, chat with an AI counselor over Server-Sent Events (SSE), attach a personal knowledge base to the conversation, record daily emotion diaries, and receive AI-generated emotion analysis.
 - **Administrators** can manage knowledge articles and categories, review sessions and diaries, and inspect aggregated analytics.
+
+This project started as a personal learning implementation following an online course and has been modified and extended by the repository owner. See [Origin & Acknowledgements](#origin--acknowledgements).
 
 The backend is split into two independently deployable Spring Boot applications:
 
@@ -487,6 +490,16 @@ All endpoints require the header `token: <JWT>` unless they are public (`/api/us
 
 ---
 
+## Origin & Acknowledgements
+
+This project was initially implemented by following the Bilibili course **“AI+Java项目+SpringBoot+SpringAI+Vue3项目实战AI全栈企业级心理健康助手项目”** by the channel **AI全栈项目**:
+
+- Course video: <https://www.bilibili.com/video/BV1wHfmBDE4a/>
+
+The repository owner has since modified and extended the course implementation for personal learning and portfolio purposes. All rights to the original course materials, design, and code belong to the course author. The course page states **“未经作者授权，禁止转载”** (unauthorized reproduction is prohibited), so this repository must not be treated as an authorized redistribution of the course code. If you are the author and would like attribution changes or removal, please open an issue.
+
+If you are learning from the same course, please obtain the course through official channels and respect the author's terms.
+
 ## License
 
-No open-source license is included yet. Add a `LICENSE` file (for example, MIT) if you intend others to reuse this code.
+No open-source license is included yet. Because the project contains course-derived code, do not add a permissive license or redistribute it without the original author's permission.
