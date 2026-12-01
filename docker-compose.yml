@@ -1,0 +1,37 @@
+# Optional local development dependencies.
+# The MySQL root password below is for local development only.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ai-mental-health-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mental_health_assistant
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Runs sql/schema.sql only on the first initialization of an empty volume.
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    # Redis Stack provides RediSearch, which is required by RedisVectorStore.
+    image: redis/redis-stack-server:latest
+    container_name: ai-mental-health-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  mysql-data:
+  redis-data:

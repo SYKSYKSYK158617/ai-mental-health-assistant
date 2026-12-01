@@ -1,0 +1,64 @@
+server:
+  port: ${SERVER_PORT:8888}
+
+spring:
+  datasource:
+    url: "${DB_URL:jdbc:mysql://localhost:3306/mental_health_assistant?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}"
+    username: "${DB_USERNAME:root}"
+    password: "${DB_PASSWORD:}"
+  data:
+    redis:
+      host: "${REDIS_HOST:127.0.0.1}"
+      port: ${REDIS_PORT:6379}
+      password: "${REDIS_PASSWORD:}"
+      # RedisVectorStore requires Jedis (Lettuce does not support RediSearch commands)
+      client-type: jedis
+      jedis:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  ai:
+    mcp:
+      client:
+        enabled: ${MCP_CLIENT_ENABLED:true}
+        name: ai-assistant-mcp-client
+        type: ASYNC
+        toolcallback:
+          enabled: true          # register remote MCP tools as tool callbacks
+        sse:
+          connections:
+            server1:
+              url: "${MCP_SERVER_URL:http://localhost:9060}"
+              sse-endpoint: /sse
+    openai:
+      # Any OpenAI-compatible endpoint can be used (SiliconFlow is the default here).
+      api-key: "${OPENAI_API_KEY:not-configured}"
+      base-url: "${OPENAI_BASE_URL:https://api.siliconflow.cn}"
+      embedding:
+        options:
+          model: "${EMBEDDING_MODEL:BAAI/bge-large-zh-v1.5}"   # 1024-dimensional, Chinese-friendly
+      chat:
+        options:
+          model: "${CHAT_MODEL:deepseek-ai/DeepSeek-V4-Flash}"
+        tool-calling:
+          enabled: true
+        completions-path: /v1/chat/completions
+
+jwt:
+  secret: "${JWT_SECRET:change-me-use-a-random-string-of-32-or-more-characters}"
+  expiration: 86400000        # 24 hours
+  refresh-expiration: 604800000
+  header: token               # the JWT filter reads the raw "token" header
+  token-prefix: ""
+
+app:
+  file:
+    upload-dir: "${UPLOAD_DIR:./uploads}"
+    allowed-extensions: jpg,jpeg,png,gif,webp,bmp
+    max-size-mb: 10

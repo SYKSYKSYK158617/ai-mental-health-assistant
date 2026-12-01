@@ -1,0 +1,40 @@
+# Build output
+target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper jar (downloaded by mvnw when needed)
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+application-secret.yml
+application-secret.yaml
+
+# Runtime data
+uploads/
+logs/
+*.log
